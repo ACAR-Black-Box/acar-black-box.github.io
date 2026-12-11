@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACAR · All Cops Are Recorded</title>
+  <meta name="description" content="ACAR, la boîte noire des manifestants, des activistes, des journalistes et des associations : filmer la police, et que les images survivent à la perte du téléphone. Logiciel libre, auto-hébergé, en cours de développement.">
+  <meta property="og:title" content="ACAR · All Cops Are Recorded">
+  <meta property="og:description" content="La boîte noire des manifestants, des activistes, des journalistes et des associations. Logiciel libre et auto-hébergé, en cours de développement.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="theme-color" content="#101820">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#">
+      <img src="assets/logo.svg" alt="" width="36" height="36">
+      <span>ACAR</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#pourquoi">Pourquoi</a>
+      <a href="#fonctionnement">Fonctionnement</a>
+      <a href="#composants">Composants</a>
+      <a href="#auto-hebergement">Auto-hébergement</a>
+      <a href="#etat">État</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <img class="hero-logo" src="assets/logo.svg" alt="Logo d'ACAR : un appareil photo surmonté d'un gyrophare" width="180" height="180">
+      <h1>All Cops Are Recorded</h1>
+      <p class="hero-en" lang="en">(At least, they should be)</p>
+      <p class="hero-lead">La boîte noire des manifestants, des activistes, des journalistes et des associations.</p>
+      <p class="hero-sub">Filmer la police, tout le temps, partout. Et que les images survivent, même quand on vous arrache le téléphone.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#fonctionnement">Comment ça marche</a>
+        <a class="btn btn-ghost" href="https://github.com/ACAR-Black-Box">Le code sur GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ POURQUOI ============ -->
+  <!-- ============ BIENTÔT ============ -->
+  <section id="bientot" class="soon">
+    <div class="wrap">
+      <div class="soon-card">
+        <div class="soon-status" aria-hidden="true">
+          <span class="rec-dot"></span>REC
+        </div>
+        <div class="soon-text">
+          <h2>Bientôt disponible</h2>
+          <p>ACAR n'en est qu'au tout début de son développement. Les premières briques fonctionnent déjà, mais l'application n'est pas encore prête pour un usage réel : ne comptez pas encore sur elle pour protéger vos images.</p>
+          <p>Elle sera bientôt disponible. En attendant, vous pouvez <a href="#etat">voir où en est le projet</a> ou <a href="https://github.com/ACAR-Black-Box">suivre son avancement sur GitHub</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pourquoi" class="section">
+    <div class="wrap narrow">
+      <h2>Pourquoi ACAR</h2>
+      <p class="lead">Les violences policières ne sont reconnues que lorsqu'elles sont documentées. Les images tournées par les témoins font souvent toute la différence. Encore faut-il qu'elles existent encore après coup.</p>
+      <aside class="law" aria-labelledby="loi-titre">
+        <p class="law-kicker">20 novembre 2026</p>
+        <h3 id="loi-titre">Loi « permis de tuer » : la vidéo, plus que jamais</h3>
+        <p>Le Parlement a définitivement adopté la loi qui instaure une présomption de légitime défense pour les policiers et les gendarmes qui font usage de leur arme. Ses opposants l'appellent la loi « permis de tuer ».</p>
+        <p>Un tir est désormais présumé légitime, sauf preuve contraire, et c'est aux victimes et à leurs familles d'apporter cette preuve. Face à la parole des forces de l'ordre, <strong>la vidéo devient plus que jamais le seul moyen pour les citoyens français de se défendre contre les violences policières.</strong></p>
+        <p class="law-source">Pour en savoir plus : <a href="https://www.amnesty.fr/reperes/loi-presomption-legitime-defense-de-la-police-ce-qu-il-faut-savoir/">ce que change la loi, selon Amnesty International France</a>.</p>
+      </aside>
+
+      <div class="cards three">
+        <div class="card">
+          <h3>Le problème</h3>
+          <p>Un téléphone qui filme une interpellation peut être arraché, confisqué, cassé ou vidé. Avec lui disparaissent les images, au moment précis où elles comptaient.</p>
+        </div>
+        <div class="card">
+          <h3>L'idée</h3>
+          <p>Comme la boîte noire d'un avion, ACAR met ce qui a été filmé à l'abri au fur et à mesure : chaque fragment de vidéo quitte le téléphone quelques secondes après avoir été filmé.</p>
+        </div>
+        <div class="card">
+          <h3>Le but</h3>
+          <p>Documenter les violences policières en filmant la police tout le temps, partout, avec des images que la perte du téléphone ne suffit plus à effacer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FONCTIONNEMENT ============ -->
+  <section id="fonctionnement" class="section alt">
+    <div class="wrap">
+      <h2>Comment ça marche</h2>
+      <p class="lead narrow-text">L'application filme et découpe la vidéo en courts <strong>segments</strong> d'environ deux secondes. Chacun est chiffré sur le téléphone puis envoyé aussitôt vers <strong>votre</strong> serveur, qui confirme l'avoir bien reçu.</p>
+
+      <figure class="flow" aria-label="Schéma : le téléphone envoie des segments chiffrés au serveur auto-hébergé, qui les rend consultables dans une interface web.">
+        <div class="node">
+          <div class="node-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="21" r="6" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="31" cy="10" r="2" fill="#E63B2E"/></svg>
+          </div>
+          <h3>Le téléphone</h3>
+          <p>Filme, découpe en segments de ~2&#8239;s et chiffre chacun pour le serveur.</p>
+        </div>
+
+        <div class="link" aria-hidden="true">
+          <div class="lane">
+            <span class="chip"></span><span class="chip"></span><span class="chip"></span>
+          </div>
+          <div class="link-label">segments chiffrés</div>
+          <div class="link-label back">accusé de réception</div>
+        </div>
+
+        <div class="node node-server">
+          <div class="node-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="7" y="27" width="34" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="34" cy="14" r="2" fill="currentColor"/><circle cx="34" cy="34" r="2" fill="currentColor"/><path d="M13 14h10M13 34h10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Votre serveur</h3>
+          <p>Auto-hébergé. Vérifie, garde les segments chiffrés et accuse réception.</p>
+        </div>
+
+        <div class="link short" aria-hidden="true">
+          <div class="link-label">interface web</div>
+        </div>
+
+        <div class="node">
+          <div class="node-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M4 15h40" stroke="currentColor" stroke-width="2.5"/><path d="M20 21v11l9-5.5z" fill="currentColor"/></svg>
+          </div>
+          <h3>Votre équipe</h3>
+          <p>Regarde les enregistrements dans le navigateur, y compris en direct, avec quelques secondes de décalage.</p>
+        </div>
+      </figure>
+
+      <ol class="steps">
+        <li>
+          <h3>Appairer</h3>
+          <p>Le serveur affiche un QR code à usage unique. Le téléphone le scanne et reçoit l'adresse du serveur et sa clé publique. Sans appairage, l'app ne filme pas.</p>
+        </li>
+        <li>
+          <h3>Filmer</h3>
+          <p>Un appui sur « enregistrer ». La vidéo est découpée en segments lisibles séparément, chacun chiffré dès sa création avec la clé du serveur.</p>
+        </li>
+        <li>
+          <h3>Envoyer</h3>
+          <p>Chaque segment part dès qu'il est prêt. Si le réseau tombe, l'app reprend l'envoi dès qu'il revient, même après un redémarrage du téléphone.</p>
+        </li>
+        <li>
+          <h3>Confirmer</h3>
+          <p>Le serveur répond par un accusé de réception portant l'empreinte du segment. C'est seulement alors que le téléphone efface sa copie.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ SCÉNARIO ============ -->
+  <section class="section">
+    <div class="wrap">
+      <h2>Et si on vous arrache le téléphone&#8239;?</h2>
+      <p class="lead narrow-text">Ce qui a déjà été envoyé est déjà ailleurs. Au pire, il manque les toutes dernières secondes.</p>
+
+      <figure class="timeline">
+        <svg class="tl-full" viewBox="0 0 820 210" role="img" aria-labelledby="tl-title tl-desc">
+          <title id="tl-title">Chronologie d'un enregistrement interrompu</title>
+          <desc id="tl-desc">Huit segments ont été filmés. Les sept premiers sont déjà sur le serveur. Le huitième était encore sur le téléphone quand celui-ci a été arraché. La suite n'a jamais été filmée.</desc>
+
+          <!-- axe du temps -->
+          <line x1="20" y1="150" x2="790" y2="150" class="tl-axis"/>
+          <path d="M790 150 l-9 -5 v10 z" class="tl-axis-head"/>
+          <text x="790" y="178" class="tl-small" text-anchor="end">temps</text>
+          <g class="tl-small" text-anchor="middle">
+            <text x="20" y="172">0 s</text><text x="148" y="172">4 s</text><text x="276" y="172">8 s</text><text x="404" y="172">12 s</text><text x="532" y="172">16 s</text>
+          </g>
+
+          <!-- segments reçus -->
+          <g class="tl-ok">
+            <rect x="20"  y="80" width="58" height="50" rx="6"/>
+            <rect x="84"  y="80" width="58" height="50" rx="6"/>
+            <rect x="148" y="80" width="58" height="50" rx="6"/>
+            <rect x="212" y="80" width="58" height="50" rx="6"/>
+            <rect x="276" y="80" width="58" height="50" rx="6"/>
+            <rect x="340" y="80" width="58" height="50" rx="6"/>
+            <rect x="404" y="80" width="58" height="50" rx="6"/>
+          </g>
+          <g class="tl-check">
+            <path d="M38 105l7 7 14-14"/><path d="M102 105l7 7 14-14"/><path d="M166 105l7 7 14-14"/><path d="M230 105l7 7 14-14"/><path d="M294 105l7 7 14-14"/><path d="M358 105l7 7 14-14"/><path d="M422 105l7 7 14-14"/>
+          </g>
+
+          <!-- segment encore sur le téléphone -->
+          <rect x="468" y="80" width="58" height="50" rx="6" class="tl-pending"/>
+          <text x="497" y="111" class="tl-small" text-anchor="middle">…</text>
+
+          <!-- arrachage -->
+          <line x1="532" y1="50" x2="532" y2="140" class="tl-cut"/>
+          <circle cx="532" cy="40" r="12" class="tl-cut-dot"/>
+          <path d="M527 35l10 10M537 35l-10 10" class="tl-cut-x"/>
+          <text x="552" y="44" class="tl-cut-label">téléphone arraché</text>
+
+          <!-- jamais filmé -->
+          <rect x="540" y="80" width="58" height="50" rx="6" class="tl-ghost"/>
+          <rect x="604" y="80" width="58" height="50" rx="6" class="tl-ghost"/>
+          <rect x="668" y="80" width="58" height="50" rx="6" class="tl-ghost"/>
+
+          <!-- accolades -->
+          <path d="M20 66 v-8 h442 v8" class="tl-brace"/>
+          <text x="241" y="50" class="tl-label" text-anchor="middle">déjà sur le serveur, en sécurité</text>
+          <text x="633" y="72" class="tl-small" text-anchor="middle">jamais filmé</text>
+        </svg>
+        <svg class="tl-compact" viewBox="0 0 400 180" aria-hidden="true">
+          <line x1="10" y1="140" x2="388" y2="140" class="tl-axis"/>
+          <path d="M392 140 l-9 -5 v10 z" class="tl-axis-head"/>
+          <g class="tl-small" text-anchor="middle"><text x="10" y="162">0 s</text><text x="122" y="162">4 s</text><text x="234" y="162">8 s</text></g>
+          <g class="tl-ok"><rect x="10" y="80" width="50" height="46" rx="6"/><rect x="66" y="80" width="50" height="46" rx="6"/><rect x="122" y="80" width="50" height="46" rx="6"/></g>
+          <g class="tl-check"><path d="M24 103l6 6 12-12"/><path d="M80 103l6 6 12-12"/><path d="M136 103l6 6 12-12"/></g>
+          <rect x="178" y="80" width="50" height="46" rx="6" class="tl-pending"/>
+          <text x="203" y="108" class="tl-small" text-anchor="middle">…</text>
+          <line x1="236" y1="48" x2="236" y2="134" class="tl-cut"/>
+          <circle cx="236" cy="36" r="12" class="tl-cut-dot"/>
+          <path d="M231 31l10 10M241 31l-10 10" class="tl-cut-x"/>
+          <text x="254" y="41" class="tl-cut-label">arraché</text>
+          <rect x="244" y="80" width="50" height="46" rx="6" class="tl-ghost"/>
+          <rect x="300" y="80" width="50" height="46" rx="6" class="tl-ghost"/>
+          <text x="297" y="72" class="tl-small" text-anchor="middle">jamais filmé</text>
+          <path d="M10 66 v-8 h162 v8" class="tl-brace"/>
+          <text x="91" y="46" class="tl-label" text-anchor="middle">sur le serveur</text>
+        </svg>
+        <figcaption>Chaque segment dure environ deux secondes. Celui qui était en cours d'envoi reste sur le téléphone, chiffré, et repartira si le téléphone retrouve un jour le réseau.</figcaption>
+      </figure>
+
+      <div class="callout">
+        <h3>Chiffré pour le serveur, illisible pour le téléphone</h3>
+        <p>Chaque segment est chiffré sur le téléphone avec la clé publique du serveur (HPKE&#8239;: X25519, AES-256-GCM). Le téléphone lui-même ne sait pas relire ce qu'il garde en attente : seul le serveur appairé peut le déchiffrer. Ce chiffrement ne dépend pas du transport, ce qui permet d'utiliser un tunnel comme Tailscale ou WireGuard sans HTTPS.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPOSANTS ============ -->
+  <section id="composants" class="section alt">
+    <div class="wrap">
+      <h2>Deux pièces, deux logiciels libres</h2>
+      <div class="cards two">
+        <article class="card component">
+          <div class="component-head">
+            <img src="assets/logo.svg" alt="" width="48" height="48">
+            <div>
+              <h3>L'application</h3>
+              <p class="meta">Android 8 et plus · Kotlin · GPL-3.0</p>
+            </div>
+          </div>
+          <ul class="ticks">
+            <li>Filme avec la caméra arrière, en segments chiffrés d'environ deux secondes.</li>
+            <li>S'appaire avec un serveur en scannant un QR code.</li>
+            <li>Envoie en direct et rattrape son retard après une coupure de réseau, même si l'app a été fermée.</li>
+            <li>N'a pas besoin des services Google.</li>
+            <li>Ne se cache pas : elle s'installe sous son nom, avec une icône reconnaissable.</li>
+          </ul>
+          <a class="repo-link" href="https://github.com/ACAR-Black-Box/acar-app">ACAR-Black-Box/acar-app</a>
+        </article>
+
+        <article class="card component">
+          <div class="component-head">
+            <div class="server-badge" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="7" y="27" width="34" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="34" cy="14" r="2.2" fill="#E63B2E"/><circle cx="34" cy="34" r="2.2" fill="currentColor"/></svg>
+            </div>
+            <div>
+              <h3>Le serveur</h3>
+              <p class="meta">Docker · amd64 et arm64 · Go · AGPL-3.0</p>
+            </div>
+          </div>
+          <ul class="ticks">
+            <li>Reçoit les segments, vérifie qu'ils sont intacts et lisibles, puis accuse réception.</li>
+            <li>Les garde sur disque tels qu'ils sont arrivés, chiffrés.</li>
+            <li>Interface web en français : liste des enregistrements, filtres, lecture dans le navigateur, y compris en direct.</li>
+            <li>Gère les téléphones appairés. Un téléphone perdu ou volé se révoque en un clic.</li>
+            <li>Un téléphone ne peut qu'envoyer : il ne peut ni lister, ni lire, ni supprimer quoi que ce soit.</li>
+          </ul>
+          <a class="repo-link" href="https://github.com/ACAR-Black-Box/acar-server">ACAR-Black-Box/acar-server</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AUTO-HÉBERGEMENT ============ -->
+  <section id="auto-hebergement" class="section">
+    <div class="wrap">
+      <h2>Auto-hébergé, par principe</h2>
+      <p class="lead narrow-text">Il n'y a pas de « serveur ACAR » central ni de compte à créer chez nous. Chaque collectif, rédaction ou association fait tourner son propre serveur et garde la main sur ses images.</p>
+
+      <figure class="selfhost" aria-label="Schéma : plusieurs téléphones envoient vers le serveur de leur collectif, hébergé chez lui.">
+        <div class="sh-group">
+          <div class="sh-phones" aria-hidden="true">
+            <span class="sh-phone"></span><span class="sh-phone"></span><span class="sh-phone"></span>
+          </div>
+          <p>Les téléphones du collectif</p>
+        </div>
+        <div class="sh-arrow" aria-hidden="true">
+          <span>Internet, tunnel<br>ou proxy HTTPS</span>
+        </div>
+        <div class="sh-home">
+          <div class="sh-roof" aria-hidden="true"></div>
+          <div class="sh-box">
+            <strong>Votre serveur</strong>
+            <span>NAS, mini-PC, VPS…</span>
+          </div>
+          <p>Chez vous, sous votre contrôle</p>
+        </div>
+      </figure>
+
+      <div class="cards two">
+        <div class="card">
+          <h3>Une installation en trois commandes</h3>
+          <p>Il suffit de Docker avec Compose, sur une machine amd64 ou arm64.</p>
+<pre><code>mkdir acar &amp;&amp; cd acar
+curl -fsSLO https://raw.githubusercontent.com/ACAR-Black-Box/acar-server/main/compose.yaml
+docker compose up -d</code></pre>
+          <p class="small">Le serveur écoute en HTTP sur le port 8080. Pour le joindre de l'extérieur, passez par un tunnel (Tailscale, WireGuard) ou placez-le derrière votre propre proxy HTTPS.</p>
+        </div>
+        <div class="card">
+          <h3>Ce que l'auto-hébergement implique</h3>
+          <ul class="ticks">
+            <li>Les images restent chez vous : personne d'autre ne les reçoit.</li>
+            <li>La clé du serveur vit dans son dossier de données. <strong>Perdre ce dossier rend les enregistrements illisibles</strong> : sauvegardez-le.</li>
+            <li>Qui détient la machine ou une sauvegarde peut lire les enregistrements. Protégez-les autant que le serveur.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ÉTAT ============ -->
+  <section id="etat" class="section alt">
+    <div class="wrap">
+      <h2>Où en est le projet</h2>
+      <p class="lead narrow-text">ACAR est en développement actif. Les premières briques fonctionnent de bout en bout, mais rien n'a encore été éprouvé sur le terrain.</p>
+      <div class="cards two">
+        <div class="card">
+          <h3><span class="pill pill-done">Fonctionne</span></h3>
+          <ul class="status done">
+            <li>Appairage d'un téléphone par QR code</li>
+            <li>Enregistrement vidéo en segments chiffrés</li>
+            <li>Envoi en direct et reprise après coupure</li>
+            <li>Réception, vérification et stockage sur le serveur</li>
+            <li>Interface web : liste, filtres et lecture, y compris en direct</li>
+            <li>Révocation d'un téléphone perdu</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="pill pill-todo">À venir</span></h3>
+          <ul class="status todo">
+            <li>Mode audio seul</li>
+            <li>Comptes en lecture seule et invitations</li>
+            <li>Téléchargement d'un enregistrement en un seul fichier</li>
+            <li>Corbeille et journal d'audit</li>
+            <li>Icône alternative, pour plus de discrétion</li>
+            <li>Copie facultative dans la galerie</li>
+            <li>Bascule caméra avant/arrière</li>
+            <li>Publication sur F-Droid</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small center">Les fonctionnalités prévues et les discussions en cours sont suivies dans les tickets des dépôts <a href="https://github.com/ACAR-Black-Box/acar-app/issues">acar-app</a> et <a href="https://github.com/ACAR-Black-Box/acar-server/issues">acar-server</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="" width="32" height="32">
+      <span>ACAR · All Cops Are Recorded</span>
+    </div>
+    <p>Logiciel libre : application sous GPL-3.0, serveur sous AGPL-3.0. <a href="https://github.com/ACAR-Black-Box">github.com/ACAR-Black-Box</a></p>
+    <p class="small">English version coming soon.</p>
+  </div>
+</footer>
+
+</body>
+</html>
