@@ -1,6 +1,6 @@
-# acar-site
+# acar-black-box.github.io
 
-Site de présentation d'ACAR (All Cops Are Recorded), publié avec GitHub Pages.
+Site de présentation d'ACAR (All Cops Are Recorded), publié avec GitHub Pages à l'adresse <https://acar-black-box.github.io/>, depuis la branche `main`.
 
 Site statique sans étape de build : `index.html`, `style.css` et `assets/`. Pour le voir en local, ouvrir `index.html` dans un navigateur.
 
